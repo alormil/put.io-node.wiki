@@ -466,5 +466,114 @@ putioClient.files.unshareFile(fileId, shares).then((result) => console.log(JSON.
 }
 ```
 
+**Lists available subtitles for user’s preferred language**
 
+```javascript
+const fileId = 1234;
+putioClient.files.getFileSubtitles(fileId).then((result) => console.log(JSON.parse(result)));
+```
 
+```json
+{
+    "default": "V7mVadfvq34erarjy9tqj0435hgare",
+    "status": "OK",
+    "subtitles": [
+        {
+            "key": "V7mVadfvq34erarjy9tqj0435hgare",
+            "language": "English",
+            "language_code": "eng",
+            "name": "MySubtitle1.srt",
+            "source": "folder"
+        },
+        {
+            "key": "V7mVafQ73r9902cjgbdfkvj2094css",
+            "language": "English",
+            "language_code": "eng",
+            "name": "MySubtitle2.srt",
+            "source": "mkv"
+        },
+        {
+            "key": "V7mVafQ7LC_B7FKcG3pELfos2URzh8I",
+            "language": null,
+            "language_code": "eng",
+            "name": "MySubtitle3.srt",
+            "source": "opensubtitles"
+        },
+        {
+            "key": "V7mVafQ7LC_B7FKcG3pELfos2URzh8IO1kvjZHNY=",
+            "language": "English",
+            "language_code": "eng",
+            "name": "MySubtitle4.srt",
+            "source": "opensubtitles"
+        }
+    ]
+}
+```
+
+**Sends the contents of the subtitle file.**
+
+```javascript
+const fileId = 1234;
+const format = 'srt';
+const key = 'V7mVadfvq34erarjy9tqj0435hgare';
+
+putioClient.files.downloadSubtitle(fileId, key, format).then((result) => console.log(JSON.parse(result)));
+```
+
+```text
+1
+00:04:15,440 --> 00:04:21,740
+'Ben'
+
+2
+00:04:21,758 --> 00:04:24,282
+Michelle, please don't hang up.
+
+3
+00:04:25,140 --> 00:04:27,095
+Just talk to me, okay?
+```
+
+**Serves a HLS playlist for a video file.**
+
+```javascript
+const fileId = 1234;
+const subtitleKey = 'all';
+
+putioClient.files.getHLSPlaylist(fileId, subtitleKey).then((result) => console.log(JSON.parse(result)));
+```
+
+```text
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=1,CODECS="avc1.64001f",RESOLUTION=1920x800
+/v2/files/402199496/hls/fragments.m3u8?token=53f34966f22f11e5ab9802caf19cb513&subtitle=off
+```
+
+**Sets default video position for a video file.**
+
+```javascript
+const fileId = 1234;
+const time = 7641;
+
+putioClient.files.setVideoPosition(fileId, time).then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+    "status": "OK"
+}
+```
+
+**Delete video position for a video file.**
+
+```javascript
+const fileId = 1234;
+putioClient.files.deleteVideoPosition(fileId).then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+    "status": "OK"
+}
+```
