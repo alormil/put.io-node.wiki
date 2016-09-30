@@ -343,3 +343,128 @@ putioClient.files.moveFiles(fileIds, parentFolderId).then((result) => console.lo
 }
 ```
 
+**Starts the conversion of the given file to mp4.**
+
+```javascript
+const fileId = 1234;
+putioClient.files.convertToMP4(fileId).then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+  "status": "OK"
+}
+```
+
+**Returns the status of mp4 conversion of the given file.**
+
+```javascript
+const fileId = 1234;
+putioClient.files.getMP4Status(fileId).then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+    "status": "OK",
+    "mp4": {
+     "status": "COMPLETED",
+     "percent_done": 100,
+     "size": 992242885
+    }
+}
+```
+
+**Sends the contents of the file.**
+
+```javascript
+const fileId = 1234;
+// In this function depending on the type of file you are downloading, you may want to perform another action
+putioClient.files.downloadFile(fileId).then((result) => console.log(result));
+
+```
+
+```text
+Lorem Ipsum text file content
+```
+
+**Shares given files with given friends or all friends.**
+
+```javascript
+const fileIds = [1, 35, 67];
+const friends = ['johndoe', 'janedoe'];
+
+putioClient.files.shareFiles(fileIds, friends).then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+    "status": "OK"
+}
+```
+
+**Returns list of shared files and share information.**
+
+```javascript
+putioClient.files.getSharedFiles().then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+    "shared": [
+        {
+            "id": 115932951,
+            "name": "Breaking.Bad.S05E09.720p.HDTV.x264-IMMERSE [PublicHD]",
+            "shared_with": "everyone"
+        },
+        {
+            "id": 115231234,
+            "name": "MyVideo.mkv",
+            "shared_with": 3
+        }
+    ],
+    "status": "OK"
+}
+```
+
+**Returns list of users file is shared with. Each result item contains a share id which can be used for unsharing.**
+
+```javascript
+const fileId = 1234;
+putioClient.files.getUsersFileIsSharedWith(fileId).then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+    "shared-with": [
+        {
+            "user_name": "John Doe",
+            "user_avatar_url": "/avatars/johndoe.png",
+            "share_id": 3913572317
+        },
+        {
+            "user_name": "Jane Doe",
+            "user_avatar_url": "/avatars/janedoe.png",
+            "share_id": 3913572318
+        }
+    ],
+    "status": "OK"
+}
+```
+
+**Unshares given file from given friends or from everyone.**
+
+```javascript
+const shares = ['everyone'];
+const fileId = 1234;
+
+putioClient.files.unshareFile(fileId, shares).then((result) => console.log(JSON.parse(result)));
+```
+
+```json
+{
+    "status": "OK"
+}
+```
+
+
+
